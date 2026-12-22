@@ -1,2 +1,38 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JARVIS</title><style>body{background:#000;color:#00e5ff;font-family:sans-serif;text-align:center;padding:20px}h1{font-size:42px;text-shadow:0 0 20px #00e5ff}.circle{width:180px;height:180px;border:4px solid #00e5ff;border-radius:50%;margin:20px auto;box-shadow:0 0 40px #00e5ff;display:flex;align-items:center;justify-content:center;font-size:60px;animation:pulse 2s infinite}@keyframes pulse{50%{transform:scale(1.08)}}button{background:#00e5ff;color:#000;border:none;padding:15px 25px;border-radius:30px;font-size:18px;font-weight:bold;margin:10px}#box{background:#111;border:1px solid #00e5ff;border-radius:15px;padding:15px;min-height:120px;text-align:left;margin-top:20px}</style></head><body><h1>J.A.R.V.I.S</h1><p>Just A Rather Very Intelligent System</p><div class="circle">🤖</div><p id="time"></p><button onclick="speak()">🎤 JARVIS Se Baat Karo</button><button onclick="ask()">💬 Command Do</button><div id="box">Hello Sir! Main JARVIS hoon. Neeche button dabao aur bolo - "Time kya hai", "Hello", "Mera naam kya hai"</div><script>function speak(){let u=new SpeechSynthesisUtterance("Hello Sir! Main Jarvis hoon. Aapka swagat hai.");speechSynthesis.speak(u);document.getElementById('box').innerHTML="JARVIS: Hello Sir! Main JARVIS hoon."}function ask(){let q=prompt("JARVIS ko kya bolna hai?");if(!q)return;let a="Samajh gaya Sir!";if(q.toLowerCase().includes("time"))a="Abhi time hai "+new Date().toLocaleTimeString();if(q.toLowerCase().includes("hello"))a="Hello Sir! Kaise ho aap?";if(q.toLowerCase().includes("naam"))a="Aapka naam Mahesh Sir hai!";document.getElementById('box').innerHTML="Aap: "+q+"<br><br>JARVIS: "+a;let u=new SpeechSynthesisUtterance(a);speechSynthesis.speak(u)}setInterval(()=>{document.getElementById('time').innerHTML=new Date().toLocaleString()},1000)</script></body></html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JARVIS - Sheru Bhai</title>
+<style>body{background:#000;color:#fff;font-family:Arial;text-align:center;margin:0;padding:15px}h1{color:#00e5ff;font-size:42px;text-shadow:0 0 20px #00e5ff} .card{background:#111;border:2px solid #00e5ff;border-radius:20px;padding:15px;margin:12px 0}button{background:#00e5ff;color:#000;border:0;padding:14px 20px;border-radius:30px;font-size:18px;font-weight:bold;margin:6px;width:90%}input{width:90%;padding:13px;border-radius:20px;border:0;font-size:16px}iframe{width:100%;height:180px;border-radius:15px;margin:6px 0}img{width:100%;border-radius:15px}</style></head>
+<body>
+<h1>🤖 J.A.R.V.I.S</h1><p>Just A Rather Very Intelligent System | By Mahesh Ji</p>
+<div class="card"><h2>🦁 SHERU BHAI - JUNGLE KING</h2>
+<img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=800">
+<p><b>Aadmi ka Sharir + Sher ka Munh</b></p>
+<button onclick="videoPrompt()">🎬 SHERU BHAI VIDEO BANAO</button>
+<p id="vprompt" style="color:#ff0"></p></div>
+<div class="card"><h2>🎤 JARVIS SE BAAT KARO</h2>
+<button onclick="speak()">🎤 BAAT KARO</button>
+<button onclick="document.getElementById('cmd').focus()">💬 COMMAND LIKHO</button><br><br>
+<input id="cmd" placeholder="Likho - YouTube kholo / Time kya hai"><br><br>
+<button onclick="doCmd()">SEND ▶️</button>
+<p id="ans" style="font-size:19px;color:#0f0">Hello Sir! Main JARVIS hoon. Bolo kya karu?</p></div>
+<div class="card"><h2>🎥 VIRAL VIDEOS</h2>
+<iframe src="https://www.youtube.com/embed/8T9SFZ5AQ8s"></iframe>
+<iframe src="https://www.youtube.com/embed/8T9SFZ5AQ8s"></iframe>
+<iframe src="https://www.youtube.com/embed/8T9SFZ5AQ8s"></iframe>
+<iframe src="https://www.youtube.com/embed/8T9SFZ5AQ8s"></iframe></div>
+<script>
+function say(t){document.getElementById('ans').innerText='JARVIS: '+t;let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}
+function videoPrompt(){let p='Sheru Bhai, man body with lion face, black jacket, walking like king in jungle, roaring, cinematic slow motion';document.getElementById('vprompt').innerText='COPY KARO: '+p;say('Sheru Bhai ki video ka prompt taiyar hai, copy karke CapCut me dalo Sir')}
+function doCmd(){let c=document.getElementById('cmd').value.toLowerCase();run(c)}
+function run(c){
+if(c.includes('youtube')){say('YouTube khol raha hoon Sir');window.open('https://youtube.com','_blank')}
+else if(c.includes('google')){say('Google khol raha hoon Sir');window.open('https://google.com','_blank')}
+else if(c.includes('time')||c.includes('samay')||c.includes('baje')){say('Abhi time hai '+new Date().toLocaleTimeString('hi-IN'))}
+else if(c.includes('naam')){say('Aapka naam Mahesh Ji hai Sir, mere Malik')}
+else if(c.includes('sheru')){say('Sheru Bhai Jungle ka King hai Sir, 1 Billion views aayenge')}
+else if(c.includes('hello')||c.includes('hi')){say('Hello Sir! Main JARVIS hoon, Sheru Bhai ke saath hazir hoon')}
+else if(c.includes('video')){videoPrompt()}
+else{say('Samajh gaya Sir, '+c+' ke liye kaam kar raha hoon')}
+}
+function speak(){let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='hi-IN';r.onresult=e=>{let t=e.results[0][0].transcript;document.getElementById('cmd').value=t;run(t.toLowerCase())};r.start();say('Sun raha hoon Sir, bolo')}
+</script></body></html>
