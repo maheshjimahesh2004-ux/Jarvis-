@@ -1,12 +1,23 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JARVIS STUDIO</title><style>body{background:#000;color:#fff;font-family:Arial;text-align:center;padding:15px}h1{color:#00e5ff;font-size:38px}.card{background:#111;border:2px solid #00e5ff;border-radius:20px;padding:15px;margin:12px 0}button{background:#00e5ff;color:#000;border:0;padding:14px;border-radius:30px;font-size:17px;font-weight:bold;margin:6px;width:92%}textarea{width:92%;padding:13px;border-radius:15px;border:0;font-size:16px}canvas{width:100%;border-radius:15px;border:2px solid #00e5ff}a{display:block;padding:16px;border-radius:15px;margin:10px 0;text-decoration:none;font-weight:bold}</style></head><body>
-<h1>🤖 J.A.R.V.I.S STUDIO</h1><p>By Mahesh Ji | Sheru Bhai Video Maker - 30 Sec</p>
-<div class="card"><h2>🦁 SHERU BHAI STUDIO</h2><canvas id="cv" width="720" height="1280"></canvas><br><textarea id="script" rows="4">Main hoon Sheru Bhai, Jungle ka King! Jungle me sab mujhse darte hain. Par tum mere dost ho. Agar video pasand aayi to Like karo, Subscribe karo, Bell dabao. Nahi to main dahad dunga! Roarrr! Sheru Bhai zindabad!</textarea><br><br><button onclick="makeVideo()">🎬 30 SEC VIDEO BANAO</button><button onclick="speakScript()">🔊 SIRF BOLO</button><p id="status">Ready hai Sir!</p><a id="dl" style="display:none;background:#00ff00;color:black;">⬇️ VIDEO DOWNLOAD KARO</a></div>
-<div class="card"><a href="https://www.youtube.com/@sheru-n2r9y" style="background:red;color:white;">🦁 MERA CHANNEL DEKHO</a></div>
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHERU BHAI - 10 VIDEO</title><style>body{background:#000;color:#fff;font-family:Arial;text-align:center;padding:12px}h1{color:yellow}button{background:red;color:#fff;border:0;padding:14px;border-radius:25px;font-size:16px;font-weight:bold;width:95%;margin:5px}canvas{width:100%;border-radius:15px;border:3px solid yellow}a{display:block;padding:15px;border-radius:15px;margin:10px 0;text-decoration:none;font-weight:bold;background:#00ff00;color:#000;display:none}</style></head><body>
+<h1>🦁 SHERU BHAI</h1><p>1 Din = 10 Video | Har Video 15 Sec</p>
+<canvas id="cv" width="720" height="1280"></canvas>
+<p id="status">Koi 1 video dabao - 15 sec me ban jayegi!</p>
+<button onclick="makeVideo(0)">1️⃣ Video 1 - Intro</button>
+<button onclick="makeVideo(1)">2️⃣ Video 2 - Dahad</button>
+<button onclick="makeVideo(2)">3️⃣ Video 3 - Subscribe</button>
+<button onclick="makeVideo(3)">4️⃣ Video 4 - Jungle King</button>
+<button onclick="makeVideo(4)">5️⃣ Video 5 - Dosti</button>
+<button onclick="makeVideo(5)">6️⃣ Video 6 - Sherni</button>
+<button onclick="makeVideo(6)">7️⃣ Video 7 - Shikaar</button>
+<button onclick="makeVideo(7)">8️⃣ Video 8 - Masti</button>
+<button onclick="makeVideo(8)">9️⃣ Video 9 - Gussa</button>
+<button onclick="makeVideo(9)">🔟 Video 10 - Good Night</button>
+<a id="dl">⬇️ VIDEO DOWNLOAD KARO</a>
 <script>
+let scripts=["Main hoon Sheru Bhai, Jungle ka King! Mere channel me swagat hai!","Roarrr! Main aa gaya! Sheru Bhai ki dahad se jungle hil jata hai!","Video pasand aayi to Like karo, Subscribe karo, Bell dabao!","Jungle me mera raaj chalta hai, sab mujhe King kehte hain!","Tum mere dost ho, main tumhara dost hoon, Sheru Bhai zindabad!","Sherni meri rani hai, jungle ki queen!","Aaj shikaar pe jaunga, dekhna kya maza aayega!","Aaj to full masti karenge, nacho gao, Sheru Bhai ke saath!","Mujhe gussa mat dilao, nahi to dahad dunga! Roarrr!","Good Night doston, kal phir milenge, Sheru Bhai ke saath!"];
 let img=new Image(); img.crossOrigin="anonymous"; img.src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=800";
 let ctx=document.getElementById('cv').getContext('2d');
-function draw(t){ctx.fillStyle="#000";ctx.fillRect(0,0,720,1280);let z=1+Math.sin(t/300)*0.05;let w=720*z,h=1280*z;ctx.drawImage(img,(720-w)/2,(1280-h)/2,w,h);ctx.fillStyle="yellow";ctx.font="bold 52px Arial";ctx.textAlign="center";ctx.fillText("🦁 SHERU BHAI",360,1100);ctx.fillStyle="white";ctx.font="bold 30px Arial";ctx.fillText("Jungle Ka King 👑",360,1160);}
+function draw(t){ctx.fillStyle="#000";ctx.fillRect(0,0,720,1280);let z=1+Math.sin(t/250)*0.06;let w=720*z,h=1280*z;ctx.drawImage(img,(720-w)/2,(1280-h)/2,w,h);ctx.fillStyle="yellow";ctx.font="bold 55px Arial";ctx.textAlign="center";ctx.fillText("🦁 SHERU BHAI",360,1120);ctx.fillStyle="white";ctx.font="bold 30px Arial";ctx.fillText("Subscribe Karo 👑",360,1180);}
 img.onload=()=>draw(0);setInterval(()=>draw(Date.now()),100);
-function speakScript(){let u=new SpeechSynthesisUtterance(document.getElementById('script').value);u.lang='hi-IN';speechSynthesis.speak(u)}
-function makeVideo(){document.getElementById('status').innerText="30 sec video ban rahi hai... ruko...";speakScript();let canvas=document.getElementById('cv');let stream=canvas.captureStream(30);let rec=new MediaRecorder(stream,{mimeType:'video/webm'});let chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'});let url=URL.createObjectURL(blob);let a=document.getElementById('dl');a.href=url;a.download='sheru-bhai-30sec.webm';a.style.display='block';document.getElementById('status').innerText="Ho gaya! Neeche Download dabao!";};rec.start();setTimeout(()=>rec.stop(),30000);}
+function makeVideo(i){document.getElementById('status').innerText="Video "+(i+1)+" ban rahi hai... 15 sec ruko...";let u=new SpeechSynthesisUtterance(scripts[i]);u.lang='hi-IN';speechSynthesis.speak(u);let stream=document.getElementById('cv').captureStream(30);let rec=new MediaRecorder(stream,{mimeType:'video/webm'});let ch=[];rec.ondataavailable=e=>ch.push(e.data);rec.onstop=()=>{let blob=new Blob(ch,{type:'video/webm'});let a=document.getElementById('dl');a.href=URL.createObjectURL(blob);a.download='sheru-video-'+(i+1)+'.webm';a.style.display='block';document.getElementById('status').innerText="Video "+(i+1)+" ho gayi! Download dabao!";};rec.start();setTimeout(()=>rec.stop(),15000);}
 </script></body></html>
